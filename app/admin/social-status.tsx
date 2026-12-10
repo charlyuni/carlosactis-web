@@ -8,6 +8,7 @@ const names:Record<string,string>={
  token_or_permissions_error:'Token o permisos no válidos',
  unreachable:'No se pudo consultar la API',
  pending_oauth:'Falta autorizar la aplicación con OAuth',
+ needs_profile:'OAuth autorizado; falta identificar el perfil con OpenID y volver a autorizar',
  expired:'Autorización vencida; volvé a conectar LinkedIn',
  webhook_configured:'Variables del webhook presentes; falta confirmar la suscripción en Meta',
  pending_configuration:'Faltan credenciales del webhook'
