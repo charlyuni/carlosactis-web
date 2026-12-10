@@ -44,3 +44,28 @@ export async function updateLeadStatus(formData:FormData) {
     cache:'no-store',signal:AbortSignal.timeout(8000)
   });
 }
+
+export async function createContentDraft(formData:FormData) {
+  if(!await getAdminSession()) redirect('/admin/login');
+  const channel=String(formData.get('channel')||'');
+  const body=String(formData.get('body')||'').trim();
+  if(!['instagram','facebook','linkedin','blog'].includes(channel) || body.length<10 || body.length>10000){
+    redirect('/admin?draft=invalid#content');
+  }
+  const url=process.env.SUPABASE_URL;
+  const key=process.env.SUPABASE_SECRET_KEY;
+  if(!url || !key) redirect('/admin?draft=error#content');
+  try {
+    const response=await fetch(new URL('/rest/v1/content_queue',url),{
+      method:'POST',
+      headers:{apikey:key!,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({channel,body,status:'draft'}),
+      cache:'no-store',signal:AbortSignal.timeout(8000)
+    });
+    if(!response.ok) redirect('/admin?draft=error#content');
+  }catch(e){
+    if(e && typeof e==='object' && 'digest' in e) throw e;
+    redirect('/admin?draft=error#content');
+  }
+  redirect('/admin?draft=created#content');
+}
