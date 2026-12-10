@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import DiagnosticAssistant from './components/diagnostic-assistant';
 
 const cases = [
   { title: 'Documentos', input: 'Factura recibida', steps: ['Clasificar documento','Extraer campos','Validar información','Preparar registro'], result: 'Registro listo para revisión' },
@@ -12,9 +13,6 @@ export default function Page() {
   const [hours,setHours] = useState(20);
   const [rate,setRate] = useState(25);
   const [saving,setSaving] = useState(40);
-  const [problem,setProblem] = useState('');
-  const [sector,setSector] = useState('');
-  const [result,setResult] = useState(false);
   const [step,setStep] = useState(-1);
   const [running,setRunning] = useState(false);
   const current = cases[demo];
@@ -67,12 +65,7 @@ export default function Page() {
       <section id="sobre" className="about"><figure className="founder-portrait"><Image src="/images/carlos-actis.webp" alt="Retrato profesional de Carlos Actis" width={1199} height={1312} sizes="(max-width: 800px) 100vw, 420px" quality={90}/><figcaption><span>CARLOS ACTIS</span><small>AI CONSULTING &amp; ENGINEERING</small></figcaption></figure>
         <div><div className="eyebrow">04 / DETRÁS DE LA TECNOLOGÍA</div><h2>Soy Carlos Actis.</h2><p>Desarrollador de software especializado en aplicaciones web e integración de sistemas. Mi enfoque combina ingeniería y análisis de procesos para construir soluciones de IA útiles, medibles y mantenibles.</p><a className="secondary" href="https://www.linkedin.com/in/carlosactis/">Conoce mi trayectoria en LinkedIn ↗</a></div>
       </section>
-      <section id="diagnostico"><div className="eyebrow">05 / PRIMER PASO</div><h2>Empecemos por tu problema.</h2>
-        <div className="lab"><form onSubmit={e=>{e.preventDefault();setResult(true)}}><label>Sector de tu empresa<input required value={sector} onChange={e=>{setSector(e.target.value);setResult(false)}} placeholder="Ej. servicios profesionales"/></label>
-          <label>¿Qué proceso te gustaría mejorar?<textarea required value={problem} onChange={e=>{setProblem(e.target.value);setResult(false)}} placeholder="Describe una tarea repetitiva, sin datos confidenciales"/></label>
-          <button className="cta">Preparar diagnóstico ↗</button><small>Evaluación local orientativa. No se envían ni almacenan datos.</small>
-          </form><div className="metric" aria-live="polite">{result?<><h3>Tu próximo paso</h3><p>Para {sector}, conviene medir la frecuencia, el tiempo manual y las herramientas involucradas antes de elegir una solución.</p><p>Exploraremos automatización, integración y revisión humana según el proceso.</p><a className="cta" href="https://www.linkedin.com/in/carlosactis/">Contactar por LinkedIn ↗</a></>:<><h3>Sin compromisos. Sin soluciones prefabricadas.</h3><p>Primero entendemos el proceso. Después decidimos si la IA tiene sentido.</p></>}</div></div>
-      </section>
+      <section id="diagnostico"><div className="eyebrow">05 / DIAGNÓSTICO AUTOMATIZADO</div><h2>Descubre dónde recuperar tiempo.</h2><p>Un primer análisis guiado de las tareas que más trabajo consumen en tu empresa. Sin compromisos ni datos confidenciales.</p><DiagnosticAssistant/></section>
     </main>
     <footer><a className="logo" href="#"><svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#d4fa78"/><path d="M17 11h-3a9 9 0 0 0 0 18h3M20 29l8-18 8 18M23 23h10" fill="none" stroke="#10150e" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/></svg>carlos<span>.</span>actis</a><span>Consultoría de IA · Servicios en remoto</span><a href="https://www.instagram.com/copiloto.automatico/">Instagram ↗</a><a href="https://www.linkedin.com/in/carlosactis/">LinkedIn ↗</a></footer>
   </>;
