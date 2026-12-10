@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import LeadCapture from './lead-capture';
+import { primaryContactHref, primaryContactExternal } from '../contact';
 
 type ProcessType='documents'|'sales'|'support'|'internal'|'other';
 const processTypes:Record<ProcessType,{label:string;solution:string;example:string;checks:string[]}> = {
@@ -34,7 +35,7 @@ export default function DiagnosticAssistant(){
     };
   },[hours,cost,kind]);
 
-  const summary=`Diagnóstico inicial de automatización — Carlos Actis\nSector: ${sector.trim()}\nProceso: ${processTypes[kind].label}\nDescripción: ${description.trim()}\nHerramientas: ${tools.trim()||'Por definir'}\nHoras semanales actuales: ${hours}\nCoste/hora estimado: ${cost} EUR\nRuta recomendada: ${proposal.solution}\nPotencial ilustrativo de reducción del 20–50%: ${proposal.saved} h/mes (${proposal.economic}/mes, bruto)\nPuntos a revisar: ${proposal.checks.join('; ')}\nDatos sensibles: ${sensitive?'Sí, requiere revisión de privacidad y protección':'No indicados'}\n\nEstimación orientativa, no un compromiso ni un análisis con IA generativa.`;
+  const summary=`Diagnóstico inicial de automatización — Carlos Actis\nSector: ${sector.trim()}\nProceso: ${processTypes[kind].label}\nDescripción: ${description.trim()}\nHerramientas: ${tools.trim()||'Por definir'}\nHoras semanales actuales: ${hours}\nCoste/hora estimado: ${cost} EUR\nRuta recomendada: ${proposal.solution}\nPotencial ilustrativo de reducción del 20–50%: ${proposal.saved} h/mes (${proposal.economic}/mes, bruto)\nPuntos a revisar: ${proposal.checks.join('; ')}\nDatos sensibles: ${sensitive?'Sí, requiere revisión de privacidad y protección':'No indicados'}\n\nEstimación orientativa.`;
 
   return <div className="lab diagnostic-layout">
     <form onSubmit={e=>{e.preventDefault();setSubmitted(true);setCopied(false)}} className="diagnostic-form">
@@ -67,7 +68,7 @@ export default function DiagnosticAssistant(){
         <span>El proceso podría involucrar datos personales o información sensible.</span>
       </label>
       <button className="cta" type="submit">Ver diagnóstico orientativo ↗</button>
-      <small>Herramienta local basada en criterios predefinidos. No envía datos al servidor, no usa todavía un modelo de IA ni registra información en el CRM.</small>
+      <small>Tus respuestas no se guardan salvo que decidas enviarme la solicitud.</small>
     </form>
     <div className="metric diagnostic-output" aria-live="polite">
       {submitted ? <>
@@ -78,20 +79,20 @@ export default function DiagnosticAssistant(){
           <div><small>TIEMPO POTENCIALMENTE LIBERADO / MES</small><strong>{proposal.saved} h</strong></div>
           <div><small>VALOR BRUTO ILUSTRATIVO / MES</small><strong>{proposal.economic}</strong></div>
         </div>
-        <p>Estimación hipotética aplicando una reducción del 20–50 % de horas. No es una previsión de resultados; faltan costes de implementación, errores y supervisión.</p>
+        <p>Estimación orientativa con una reducción del 20–50 % de horas. En la llamada lo afinamos con tu caso real.</p>
         <h3>Qué verificar en un piloto</h3>
         <ul>{proposal.checks.map(item=><li key={item}>{item}</li>)}</ul>
         {sensitive && <p><strong>Privacidad:</strong> el piloto debe evaluar bases legales, minimización de datos, permisos y proveedores antes de incorporar información real.</p>}
         <div className="actions">
           <button type="button" className="cta" onClick={()=>{void navigator.clipboard.writeText(summary).then(()=>setCopied(true)).catch(()=>setCopied(false))}}>{copied?'Resumen copiado ✓':'Copiar resumen ↗'}</button>
-          <a className="secondary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/carlosactis/">Hablar con Carlos ↗</a>
+          <a className="secondary" href={primaryContactHref} {...(primaryContactExternal?{target:'_blank',rel:'noopener noreferrer'}:{})}>Hablar con Carlos ↗</a>
         </div>
         <LeadCapture key={summary} sector={sector.trim()} summary={summary}/>
       </> : <>
         <div className="eyebrow">TU RESULTADO APARECERÁ AQUÍ</div>
         <h3>De una tarea repetitiva a un proceso medible.</h3>
         <p>Con cinco respuestas prepararemos una ruta de automatización, los aspectos a validar y una estimación de valor basada en tus hipótesis.</p>
-        <p>No se guarda ninguna respuesta: podrás copiar el resumen y compartirlo voluntariamente.</p>
+        
       </>}
     </div>
   </div>;
