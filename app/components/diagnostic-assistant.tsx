@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import LeadCapture from './lead-capture';
 
 type ProcessType='documents'|'sales'|'support'|'internal'|'other';
 const processTypes:Record<ProcessType,{label:string;solution:string;example:string;checks:string[]}> = {
@@ -85,6 +86,7 @@ export default function DiagnosticAssistant(){
           <button type="button" className="cta" onClick={()=>{void navigator.clipboard.writeText(summary).then(()=>setCopied(true)).catch(()=>setCopied(false))}}>{copied?'Resumen copiado ✓':'Copiar resumen ↗'}</button>
           <a className="secondary" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/carlosactis/">Hablar con Carlos ↗</a>
         </div>
+        <LeadCapture key={summary} sector={sector.trim()} summary={summary}/>
       </> : <>
         <div className="eyebrow">TU RESULTADO APARECERÁ AQUÍ</div>
         <h3>De una tarea repetitiva a un proceso medible.</h3>
