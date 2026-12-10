@@ -8,11 +8,24 @@ export async function GET(){
   if(!await getAdminSession())return NextResponse.json({error:'No autorizado'},{status:401});
   const token=process.env.INSTAGRAM_ACCESS_TOKEN;
   const account=process.env.INSTAGRAM_USER_ID;
-  const waConfigured=Boolean(process.env.META_WEBHOOK_VERIFY_TOKEN && process.env.META_APP_SECRET);
+  const waWebhookConfigured=Boolean(process.env.META_WEBHOOK_VERIFY_TOKEN && process.env.META_APP_SECRET);
+  const waNumber=process.env.WHATSAPP_PHONE_NUMBER_ID;
+  const waToken=process.env.WHATSAPP_ACCESS_TOKEN;
+  const whatsapp=async()=>{
+    if(!waWebhookConfigured)return {status:'pending_configuration'};
+    if(!waNumber || !waToken)return {status:'webhook_configured'};
+    if(!/^\d{10,25}$/.test(waNumber))return {status:'invalid_account_id'};
+    try{
+      const response=await fetch('https://graph.facebook.com/v27.0/'+waNumber+'?fields=id,display_phone_number,verified_name',{
+        headers:{Authorization:'Bearer '+waToken},cache:'no-store',signal:AbortSignal.timeout(7000)
+      });
+      return {status:response.ok?'connected':'token_or_permissions_error'};
+    }catch{return {status:'unreachable'};}
+  };
   if(!token || !account){
-    return NextResponse.json({instagram:{status:'missing_configuration'},linkedin:{status:'pending_oauth'},whatsapp:{status:waConfigured?'webhook_configured':'pending_configuration'}},{headers:{'Cache-Control':'no-store'}});
+    return NextResponse.json({instagram:{status:'missing_configuration'},linkedin:{status:'pending_oauth'},whatsapp:await whatsapp()},{headers:{'Cache-Control':'no-store'}});
   }
-  if(!/^\d{10,25}$/.test(account))return NextResponse.json({instagram:{status:'invalid_account_id'},linkedin:{status:'pending_oauth'},whatsapp:{status:waConfigured?'webhook_configured':'pending_configuration'}});
+  if(!/^\d{10,25}$/.test(account))return NextResponse.json({instagram:{status:'invalid_account_id'},linkedin:{status:'pending_oauth'},whatsapp:await whatsapp()});
   // Meta Unified Login (Facebook-login graph). Override only to the official Instagram host.
   const host=process.env.INSTAGRAM_GRAPH_HOST==='graph.instagram.com'?'graph.instagram.com':'graph.facebook.com';
   let status='unverified';
@@ -22,5 +35,5 @@ export async function GET(){
     });
     status=response.ok?'connected':'token_or_permissions_error';
   }catch{status='unreachable';}
-  return NextResponse.json({instagram:{status},linkedin:{status:'pending_oauth'},whatsapp:{status:waConfigured?'webhook_configured':'pending_configuration'}},{headers:{'Cache-Control':'no-store'}});
+  return NextResponse.json({instagram:{status},linkedin:{status:'pending_oauth'},whatsapp:await whatsapp()},{headers:{'Cache-Control':'no-store'}});
 }
