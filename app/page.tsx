@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import DiagnosticAssistant from './components/diagnostic-assistant';
 import LeadCapture from './components/lead-capture';
+import ToolLogos from './components/tool-logos';
 import { bookingUrl, whatsappUrl, primaryContactHref, primaryContactExternal } from './contact';
 
 const ext = primaryContactExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {};
@@ -47,6 +48,7 @@ export default function Page() {
         </div>
       </section>
       <div className="strip">ESTRATEGIA <span>✳</span> AUTOMATIZACIÓN <span>✳</span> INGENIERÍA <span>✳</span> INTEGRACIÓN</div>
+      <ToolLogos/>
       <section id="soluciones"><div className="eyebrow">01 / SOLUCIONES</div><h2>La IA no es el objetivo.<br/><em>Resolver problemas, sí.</em></h2>
         <div className="cards">{[['01','Automatización inteligente','Reduce tareas manuales, conecta sistemas y crea agentes con supervisión.'],['02','Ingeniería de IA','Desarrollo software a medida e integro inteligencia artificial en tus productos.'],['03','Consultoría y formación','Identifico oportunidades, priorizo inversiones y preparo a tu equipo.']].map(([n,t,d])=><article key={n}><div className="eyebrow">/{n}</div><h3>{t}</h3><p>{d}</p><a href="#diagnostico">Explorar oportunidad ↗</a></article>)}</div>
       <div className="cards">{[["automatizacion-ia","Automatización de procesos"],["consultoria-ia","Consultoría de IA"],["agentes-ia","Agentes de IA"],["desarrollo-software","Desarrollo de software"],["integraciones","Integraciones"],["formacion-ia","Formación en IA"]].map(([slug,title])=><article key={slug}><h3>{title}</h3><a href={"/servicios/"+slug}>Ver servicio ↗</a></article>)}</div></section>
@@ -71,13 +73,18 @@ export default function Page() {
       </section>
       <section id="diagnostico"><div className="eyebrow">05 / DIAGNÓSTICO AUTOMATIZADO</div><h2>Descubre dónde recuperar tiempo.</h2><p>Un primer análisis guiado de las tareas que más trabajo consumen en tu empresa. Sin compromisos ni datos confidenciales.</p><DiagnosticAssistant/></section>
       <section id="contacto" className="contact"><div className="eyebrow">06 / CONTACTO</div><h2>¿Hablamos?<br/><em>Te respondo yo, no un bot.</em></h2>
-        <div className="lab"><div>
-          <p>Cuéntame qué tarea te quita más tiempo. En una llamada de 30 minutos vemos si se puede automatizar y por dónde empezar. Sin compromiso.</p>
+        <div className="lab"><div className="contact-pitch">
+          <p className="contact-lead">Así de sencillo:</p>
+          <ol className="contact-steps">
+            <li><b>Me cuentas</b> qué tarea os quita más tiempo.</li>
+            <li><b>Lo analizamos</b> juntos en 30 minutos.</li>
+            <li><b>Te digo</b> si se puede automatizar, cómo y cuánto costaría.</li>
+          </ol>
           <div className="contact-channels">
-            {bookingUrl && <a className="cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">Reservar llamada de 30 min ↗</a>}
-            {whatsappUrl && <a className="secondary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp ↗</a>}
-            <a className="secondary" href="https://www.linkedin.com/in/carlosactis/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            {bookingUrl && <a className="cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">Reservar llamada gratis ↗</a>}
+            {whatsappUrl && <a className="cta ghost" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>}
           </div>
+          <small>Sin compromiso · Respuesta en menos de 24 h laborables</small>
         </div>
         <div className="metric"><LeadCapture title="Escríbeme" intro="Déjame tu correo y una línea sobre tu caso. Te contesto en menos de 24 h laborables."/></div></div>
       </section>
