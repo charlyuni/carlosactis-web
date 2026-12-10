@@ -66,7 +66,7 @@ export default function Page() {
           <div className="metric"><small>VALOR MENSUAL DEL TIEMPO LIBERADO</small><h2>{money.format(hours*rate*4.33*saving/100)}</h2><p>{(hours*4.33*saving/100).toFixed(1)} horas al mes. Estimación bruta, no ahorro garantizado ni neto de costes.</p></div>
         </div>
       </section>
-      <section id="sobre" className="about"><figure className="founder-portrait"><Image src="/images/carlos-actis.webp" alt="Retrato profesional de Carlos Actis" width={420} height={280} sizes="(max-width: 800px) 100vw, 400px"/><figcaption><span>CARLOS ACTIS</span><small>AI CONSULTING &amp; ENGINEERING</small></figcaption></figure>
+      <section id="sobre" className="about"><figure className="founder-portrait"><Image src="/images/carlos-actis.webp" alt="Retrato profesional de Carlos Actis" width={1199} height={1312} sizes="(max-width: 800px) 100vw, 420px" quality={90}/><figcaption><span>CARLOS ACTIS</span><small>AI CONSULTING &amp; ENGINEERING</small></figcaption></figure>
         <div><div className="eyebrow">04 / DETRÁS DE LA TECNOLOGÍA</div><h2>Soy Carlos Actis.</h2><p>Desarrollador de software especializado en aplicaciones web e integración de sistemas. Mi enfoque combina ingeniería y análisis de procesos para construir soluciones de IA útiles, medibles y mantenibles.</p><a className="secondary" href="https://www.linkedin.com/in/carlosactis/">Conocé mi trayectoria en LinkedIn ↗</a></div>
       </section>
       <section id="diagnostico"><div className="eyebrow">05 / PRIMER PASO</div><h2>Empecemos por tu problema.</h2>
