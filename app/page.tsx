@@ -67,6 +67,6 @@ export default function Page() {
       </section>
       <section id="diagnostico"><div className="eyebrow">05 / DIAGNÓSTICO AUTOMATIZADO</div><h2>Descubre dónde recuperar tiempo.</h2><p>Un primer análisis guiado de las tareas que más trabajo consumen en tu empresa. Sin compromisos ni datos confidenciales.</p><DiagnosticAssistant/></section>
     </main>
-    <footer><a className="logo" href="#"><svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#d4fa78"/><path d="M17 11h-3a9 9 0 0 0 0 18h3M20 29l8-18 8 18M23 23h10" fill="none" stroke="#10150e" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/></svg>carlos<span>.</span>actis</a><span>Consultoría de IA · Servicios en remoto</span><a href="https://www.instagram.com/copiloto.automatico/">Instagram ↗</a><a href="https://www.linkedin.com/in/carlosactis/">LinkedIn ↗</a></footer>
+    <footer><a className="logo" href="#"><svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#d4fa78"/><path d="M17 11h-3a9 9 0 0 0 0 18h3M20 29l8-18 8 18M23 23h10" fill="none" stroke="#10150e" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"/></svg>carlos<span>.</span>actis</a><span>Consultoría de IA · Servicios en remoto</span><a href="https://www.instagram.com/copiloto.automatico/">Instagram ↗</a><a href="/privacidad">Privacidad</a><a href="https://www.linkedin.com/in/carlosactis/">LinkedIn ↗</a></footer>
   </>;
 }
