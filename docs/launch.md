@@ -16,3 +16,12 @@
 - Do not set `NEXT_PUBLIC_ANTHROPIC_API_KEY`. Never check API keys into GitHub.
 - Before turning AI on, confirm API billing budget and account spend controls; verify the owner login, live deployment and key. Before making generative diagnostics public, add robust distributed rate limits, human verification/anti-abuse, privacy policy, observability and a maximum monthly budget.
 - Do not claim ROI, guaranteed savings or successful client deployments. All calculations are illustrative.
+
+## Public CRM intake (2026-12-10)
+- A new optional contact form appears after the guided diagnosis. The local diagnosis itself still does not transmit data to the server.
+- POST `/api/leads` checks fields, consent and Cloudflare Turnstile verification; only then inserts into private `public.leads` using server-only `SUPABASE_SECRET_KEY`.
+- Activation requires all of `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `PRIVACY_CONTACT_EMAIL`, `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. If missing, contact intake fails closed.
+- The Cloudflare Turnstile widget must allow `www.carlosactis.com` and `carlosactis.com`; set the secret as Sensitive in Vercel. Public site key is intentionally non-secret. Create the widget on the free Cloudflare Turnstile tier.
+- Set `PRIVACY_CONTACT_EMAIL` to an address the controller actually monitors; review privacy policy, supplier processing terms, international transfer information and a concrete retention policy before activation.
+- No automatic marketing emails or generative model calls. Need explicit approval before enabling external campaigns.
+- Test from production with an authorized synthetic lead and verify it arrives in /admin. Delete test record after verification.
