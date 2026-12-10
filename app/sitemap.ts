@@ -1,2 +1,2 @@
 import type { MetadataRoute } from 'next';
-export default function sitemap(): MetadataRoute.Sitemap { return [{url:'https://www.carlosactis.com/'}]; }
+export default function sitemap(): MetadataRoute.Sitemap { const base='https://www.carlosactis.com';return ['',...['automatizacion-ia','consultoria-ia','agentes-ia','desarrollo-software','integraciones','formacion-ia'].map(s=>'/servicios/'+s)].map(path=>({url:base+path+'/'.slice(0,path?0:1)})); }
