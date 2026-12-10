@@ -79,3 +79,14 @@ select{display:block;width:100%;margin-top:8px;background:var(--bg);color:#fff;b
 .contact-channels{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-top:22px}
 .whatsapp-float{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .whatsapp-float:hover{transform:scale(1.06)}
+.tools{padding:40px 0!important;text-align:center;border-bottom:1px solid var(--line)}
+.tools ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 48px;margin:22px 0 14px;padding:0}
+.tools li{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:20px;font-weight:700;letter-spacing:-.02em;transition:color .2s}
+.tools li:hover{color:#f2f5ef}
+.tools small{color:var(--muted);font-size:11px;opacity:.7}
+.cta.ghost{background:transparent;color:var(--lime);border:1px solid var(--lime)}
+.contact-lead{font-size:20px;margin-top:0}
+.contact-steps{padding-left:20px;color:var(--muted)}
+.contact-steps li{margin-bottom:8px}
+.contact-steps b{color:#f2f5ef}
+.contact-pitch>small{display:block;margin-top:16px;color:var(--muted)}
