@@ -2,6 +2,7 @@ create table if not exists public.linkedin_connections (
   id text primary key check (id = 'personal'),
   token_ciphertext text not null,
   scope text not null default '',
+  author_urn text,
   expires_at timestamptz not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
