@@ -47,7 +47,7 @@ export default function Page() {
       <div className="strip">ESTRATEGIA <span>✳</span> AUTOMATIZACIÓN <span>✳</span> INGENIERÍA <span>✳</span> INTEGRACIÓN</div>
       <section id="soluciones"><div className="eyebrow">01 / SOLUCIONES</div><h2>La IA no es el objetivo.<br/><em>Resolver problemas, sí.</em></h2>
         <div className="cards">{[['01','Automatización inteligente','Reduce tareas manuales, conecta sistemas y crea agentes con supervisión.'],['02','Ingeniería de IA','Desarrollo software a medida e integro inteligencia artificial en tus productos.'],['03','Consultoría y formación','Identifico oportunidades, priorizo inversiones y preparo a tu equipo.']].map(([n,t,d])=><article key={n}><div className="eyebrow">/{n}</div><h3>{t}</h3><p>{d}</p><a href="#diagnostico">Explorar oportunidad ↗</a></article>)}</div>
-      </section>
+      <div className="cards">{[["automatizacion-ia","Automatización de procesos"],["consultoria-ia","Consultoría de IA"],["agentes-ia","Agentes de IA"],["desarrollo-software","Desarrollo de software"],["integraciones","Integraciones"],["formacion-ia","Formación en IA"]].map(([slug,title])=><article key={slug}><h3>{title}</h3><a href={"/servicios/"+slug}>Ver servicio ↗</a></article>)}</div></section>
       <section id="lab"><div className="eyebrow">02 / AI LAB</div><h2>Prueba la lógica.<br/><em>No solo la promesa.</em></h2>
         <div className="lab"><div><div className="tabs">{cases.map((x,i)=><button disabled={running} aria-pressed={demo===i} key={x.title} onClick={()=>{setDemo(i);setStep(-1)}}>{x.title}</button>)}</div>
           <h3>{current.input}</h3><p>Demostración interactiva de un flujo empresarial. No utiliza datos reales ni un modelo conectado.</p>
