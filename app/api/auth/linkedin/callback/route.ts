@@ -28,7 +28,13 @@ export async function GET(request:Request){
   if(!response.ok)return back('token_error');
   const data=await response.json() as {access_token?:string;expires_in?:number;scope?:string};
   if(!data.access_token||typeof data.expires_in!=='number')return back('invalid_token');
-  await saveLinkedInConnection(data.access_token,data.expires_in,data.scope||'w_member_social');
+  const member=await fetch('https://api.linkedin.com/v2/userinfo',{
+    headers:{Authorization:'Bearer '+data.access_token},cache:'no-store',signal:AbortSignal.timeout(8000)
+  });
+  if(!member.ok)return back('profile_error');
+  const profile=await member.json() as {sub?:string};
+  if(!profile.sub||!/^[-_A-Za-z0-9]+$/.test(profile.sub))return back('profile_error');
+  await saveLinkedInConnection(data.access_token,data.expires_in,data.scope||'openid profile w_member_social','urn:li:person:'+profile.sub);
   return back('connected');
  }catch{return back('storage_error');}
 }
