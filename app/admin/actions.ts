@@ -69,3 +69,24 @@ export async function createContentDraft(formData:FormData) {
   }
   redirect('/admin?draft=created#content');
 }
+
+export async function approveContentDraft(formData:FormData) {
+  if(!await getAdminSession()) redirect('/admin/login');
+  const id=String(formData.get('id')||'');
+  if(!/^[a-f0-9-]{36}$/i.test(id)) redirect('/admin?approval=invalid#content');
+  const url=process.env.SUPABASE_URL;
+  const key=process.env.SUPABASE_SECRET_KEY;
+  if(!url||!key) redirect('/admin?approval=error#content');
+  const query='/rest/v1/content_queue?id=eq.'+encodeURIComponent(id)+'&status=eq.draft';
+  let ok=false;
+  try {
+    const response=await fetch(new URL(query,url),{
+      method:'PATCH',
+      headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=representation'},
+      body:JSON.stringify({status:'approved',updated_at:new Date().toISOString()}),
+      cache:'no-store',signal:AbortSignal.timeout(8000)
+    });
+    ok=response.ok && Array.isArray(await response.json()) && response.status===200;
+  }catch{ok=false;}
+  redirect(ok?'/admin?approval=ok#content':'/admin?approval=error#content');
+}
