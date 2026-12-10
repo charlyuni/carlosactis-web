@@ -48,7 +48,7 @@ export default function LeadCapture({sector,summary}:{sector:string;summary:stri
       const result=await response.json() as {ok?:boolean;error?:string};
       if(!response.ok || !result.ok)throw new Error(result.error||'No se pudo enviar la solicitud.');
       setStatus('sent');
-    }catch(e){setStatus('idle');setError(e instanceof Error?e.message:'Ha ocurrido un error.');setToken('');(window as TurnstileWindow).turnstile && window.location.reload();}
+    }catch(e){setStatus('idle');setError(e instanceof Error?e.message:'Ha ocurrido un error.');setToken('');}
   }
   if(!siteKey)return <p>La recepción de solicitudes está en preparación. Puedes copiar tu diagnóstico y <a href="https://www.linkedin.com/in/carlosactis/" target="_blank" rel="noopener noreferrer">contactar por LinkedIn</a> mientras tanto.</p>;
   if(status==='sent')return <p role="status" className="accent">Solicitud recibida. Revisaremos tu caso y responderemos al correo indicado.</p>;
