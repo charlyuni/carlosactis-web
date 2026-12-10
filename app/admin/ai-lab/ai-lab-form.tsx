@@ -1,11 +1,11 @@
 'use client';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 export default function AiLabForm(){
   const [description,setDescription]=useState('');
   const [analysis,setAnalysis]=useState('');
   const [error,setError]=useState('');
   const [loading,setLoading]=useState(false);
-  async function submit(event:React.FormEvent<HTMLFormElement>){
+  async function submit(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setLoading(true);setError('');setAnalysis('');
     try{
       const response=await fetch('/api/admin/ai-diagnostic',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({description})});
