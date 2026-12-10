@@ -8,7 +8,7 @@ export const dynamic='force-dynamic';
 export async function GET(){
   if(!await getAdminSession())return NextResponse.json({error:'No autorizado'},{status:401});
   const linkedInConnection=await getLinkedInConnection();
-  const linkedin={status:linkedInConnection?(linkedInConnection.expired?'expired':'connected'):'pending_oauth'};
+  const linkedin={status:linkedInConnection?(linkedInConnection.expired?'expired':linkedInConnection.authorUrn?'connected':'needs_profile'):'pending_oauth'};
   const token=process.env.INSTAGRAM_ACCESS_TOKEN;
   const account=process.env.INSTAGRAM_USER_ID;
   const waWebhookConfigured=Boolean(process.env.META_WEBHOOK_VERIFY_TOKEN && process.env.META_APP_SECRET);
