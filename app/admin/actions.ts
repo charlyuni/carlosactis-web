@@ -1,5 +1,6 @@
 'use server';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { clearAdminSession, getAdminSession, setAdminSession } from './auth';
 
 export async function signIn(_previous:{error:string},formData:FormData):Promise<{error:string}> {
@@ -86,7 +87,33 @@ export async function approveContentDraft(formData:FormData) {
       body:JSON.stringify({status:'approved',updated_at:new Date().toISOString()}),
       cache:'no-store',signal:AbortSignal.timeout(8000)
     });
-    ok=response.ok && Array.isArray(await response.json()) && response.status===200;
+    if(response.ok){const updated=await response.json() as Array<{id?:string}>;ok=Array.isArray(updated)&&updated.length===1;}
   }catch{ok=false;}
+  if(ok)revalidatePath('/admin');
   redirect(ok?'/admin?approval=ok#content':'/admin?approval=error#content');
+}
+
+export async function saveContentDraft(formData:FormData) {
+  if(!await getAdminSession()) redirect('/admin/login');
+  const id=String(formData.get('id')||'');
+  const body=String(formData.get('body')||'').trim();
+  if(!/^[a-f0-9-]{36}$/i.test(id)||body.length<10||body.length>10000) redirect('/admin?edit=invalid#content');
+  const url=process.env.SUPABASE_URL;
+  const key=process.env.SUPABASE_SECRET_KEY;
+  if(!url||!key) redirect('/admin?edit=error#content');
+  let saved=false;
+  try{
+    const response=await fetch(new URL('/rest/v1/content_queue?id=eq.'+encodeURIComponent(id)+'&status=eq.draft',url),{
+      method:'PATCH',
+      headers:{apikey:key,'Content-Type':'application/json',Prefer:'return=representation'},
+      body:JSON.stringify({body,updated_at:new Date().toISOString()}),
+      cache:'no-store',signal:AbortSignal.timeout(8000)
+    });
+    if(response.ok){
+      const updated=await response.json() as Array<{id?:string}>;
+      saved=Array.isArray(updated)&&updated.length===1;
+    }
+  }catch{saved=false;}
+  if(saved)revalidatePath('/admin');
+  redirect(saved?'/admin?edit=ok#content':'/admin?edit=error#content');
 }
