@@ -25,3 +25,22 @@
 - Set `PRIVACY_CONTACT_EMAIL` to an address the controller actually monitors; review privacy policy, supplier processing terms, international transfer information and a concrete retention policy before activation.
 - No automatic marketing emails or generative model calls. Need explicit approval before enabling external campaigns.
 - Test from production with an authorized synthetic lead and verify it arrives in /admin. Delete test record after verification.
+
+## Social media and WhatsApp integrations (2026-12-10)
+
+### Claude content drafting
+- An authenticated owner can generate platform-specific Instagram, Facebook or LinkedIn drafts in `/admin`. This calls Anthropic Messages API server-side, writes a `draft` to `content_queue`, and does **not** publish.
+- The owner can approve a saved draft in the admin. Approval does **not** trigger publishing yet.
+- An automatic draft worker lives at `GET /api/cron/social-drafts` and is registered in `vercel.json` for Monday, Wednesday and Friday at 08:00 UTC. It requires both `CRON_SECRET` (Sensitive) and `SOCIAL_AUTODRAFT_ENABLED=true`. With either absent, it does not generate content. The worker creates at most one draft for LinkedIn and one for Instagram per run and skips channels already having content saved that UTC day. Use an account plan that permits your commercial usage and check Vercel Cron pricing/terms before activation.
+- Generated content should be reviewed before publishing. Instagram captions also require image/video assets, a professional account, relevant Meta scopes, and account/token validation. LinkedIn requires a developer application, OAuth and posting permissions; no LinkedIn access token is stored yet. Nothing is auto-published.
+
+### WhatsApp Cloud API
+- Webhook callback is `https://www.carlosactis.com/api/webhooks/whatsapp`. It responds to Meta's subscription verification challenge and checks `X-Hub-Signature-256` using an HMAC SHA-256 of the raw request body.
+- Required server-only env variables: `META_WEBHOOK_VERIFY_TOKEN` (a long random value you choose), `META_APP_SECRET` (Meta app secret). They should never appear in chat, frontend, repository, or browser.
+- In Meta Developer Dashboard, configure the WhatsApp product's callback URL and matching verify token, then subscribe to the appropriate WhatsApp Business Account message events.
+- Webhooks are deliberately acknowledged without reading/storing message contents or sending replies. This is connection infrastructure, not an active chatbot.
+- Before enabling message-driven CRM or auto-replies: verify phone-number ID and WABA ID, account authorization, `WHATSAPP_ACCESS_TOKEN`, customer initiated 24-hour service window, opt-in and business initiated templates, event deduplication, logging and data retention, message costs and provider rules. A dedicated company number is recommended. Do not send marketing messages without proper opt-in and approved templates.
+
+### Social credentials
+- Existing Meta variables reported by the owner: `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID`, `META_APP_ID`, `META_CONFIG_ID`. They are not yet verified by an Instagram API read-only request.
+- Do not use a LinkedIn personal password or scrape the site. Authorized publication must use LinkedIn OAuth with `w_member_social` for personal posts or a suitable organization scope and Page roles for company posts.
