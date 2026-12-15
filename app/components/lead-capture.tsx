@@ -6,7 +6,7 @@ type TurnstileApi={render:(element:HTMLElement,options:{sitekey:string;callback:
 type TurnstileWindow=Window & {turnstile?:TurnstileApi};
 const siteKey=process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||'';
 
-export default function LeadCapture({sector:initialSector='',summary,title='Solicita una revisión personalizada',intro='Si quieres que valoremos este proceso, envíanos el diagnóstico con tus datos de contacto.'}:{sector?:string;summary?:string;title?:string;intro?:string}){
+export default function LeadCapture({sector:initialSector='',summary,title='Pedí una revisión personalizada',intro='Si querés que veamos este proceso, mandame el diagnóstico con tus datos de contacto.'}:{sector?:string;summary?:string;title?:string;intro?:string}){
   const standalone=!summary;
   const [sector,setSector]=useState(initialSector);
   const [problem,setProblem]=useState('');
@@ -54,22 +54,22 @@ export default function LeadCapture({sector:initialSector='',summary,title='Soli
       setStatus('sent');
     }catch(e){setStatus('idle');setError(e instanceof Error?e.message:'Ha ocurrido un error.');setToken('');}
   }
-  if(!siteKey)return <p>Escríbeme directamente{whatsappUrl&&<> por <a className="accent" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}{bookingUrl&&<>{whatsappUrl?' o ':' '}<a className="accent" href={bookingUrl} target="_blank" rel="noopener noreferrer">reserva una llamada</a></>}{!whatsappUrl&&!bookingUrl&&<> por <a className="accent" href="https://www.linkedin.com/in/carlosactis/" target="_blank" rel="noopener noreferrer">LinkedIn</a></>}.</p>;
-  if(status==='sent')return <p role="status" className="accent">Solicitud recibida. Te respondo personalmente en menos de 24 h laborables.</p>;
+  if(!siteKey)return <p>Escribime directamente{whatsappUrl&&<> por <a className="accent" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a></>}{bookingUrl&&<>{whatsappUrl?' o ':' '}<a className="accent" href={bookingUrl} target="_blank" rel="noopener noreferrer">agendá una llamada</a></>}{!whatsappUrl&&!bookingUrl&&<> por <a className="accent" href="https://www.linkedin.com/in/carlosactis/" target="_blank" rel="noopener noreferrer">LinkedIn</a></>}.</p>;
+  if(status==='sent')return <p role="status" className="accent">Solicitud recibida. Te respondo personalmente en menos de 24 h hábiles.</p>;
   return <form className="lead-form" onSubmit={submit}>
     <h3>{title}</h3>
     <p>{intro}</p>
     <label>Empresa<input required minLength={1} maxLength={200} value={company} onChange={e=>setCompany(e.target.value)}/></label>
     <label>Correo profesional<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e=>setEmail(e.target.value)}/></label>
     {standalone&&<>
-      <label>Sector (opcional)<input maxLength={200} value={sector} onChange={e=>setSector(e.target.value)} placeholder="Ej. asesoría, inmobiliaria, clínica"/></label>
-      <label>¿Qué tarea te quita más tiempo?<textarea required minLength={15} maxLength={4000} value={problem} onChange={e=>setProblem(e.target.value)} placeholder="Ej. registramos a mano las facturas que llegan por correo"/></label>
+      <label>Sector (opcional)<input maxLength={200} value={sector} onChange={e=>setSector(e.target.value)} placeholder="Ej. distribuidora, consignataria, estudio contable"/></label>
+      <label>¿Qué tarea te quita más tiempo?<textarea required minLength={15} maxLength={4000} value={problem} onChange={e=>setProblem(e.target.value)} placeholder="Ej. cargamos a mano los pedidos que llegan por WhatsApp"/></label>
     </>}
-    <label className="diagnostic-checkbox"><input type="checkbox" required checked={agree} onChange={e=>setAgree(e.target.checked)}/><span>He leído la <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="accent">información de privacidad</a> y solicito que contacten conmigo en relación con este diagnóstico.</span></label>
+    <label className="diagnostic-checkbox"><input type="checkbox" required checked={agree} onChange={e=>setAgree(e.target.checked)}/><span>Leí la <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="accent">información de privacidad</a> y pido que me contacten en relación con este diagnóstico.</span></label>
     <div style={{position:'absolute',left:'-9999px'}} aria-hidden="true"><label>Deja vacío<input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={e=>setWebsite(e.target.value)}/></label></div>
     <div ref={widget}/>
     <button className="cta" type="submit" disabled={!token||!agree||status==='sending'}>{status==='sending'?'Enviando…':'Enviar solicitud ↗'}</button>
     {error && <p role="alert">{error}</p>}
-    <small>Sin newsletters ni campañas automáticas: solo te contesto yo.</small>
+    <small>Sin newsletters ni campañas automáticas: te contesto yo.</small>
   </form>;
 }
